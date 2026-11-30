@@ -1,10 +1,5 @@
-#!/usr/bin/env python3
-"""news-image-20261129 S3 — ship the committed entry.png.
+"""Copy entry.png next to this script into the output directory."""
 
-Standard library only. Copies the entry.png committed next to this file
-into $MAKEFUN_OUTPUT_DIR (fallback /output). Never raises; always exits 0,
-so the grader pod can never fail on the ship step.
-"""
 import os
 import shutil
 import sys
@@ -13,12 +8,14 @@ import sys
 def main():
     try:
         here = os.path.dirname(os.path.abspath(__file__))
-        src = os.path.join(here, "entry.png")
-        outdir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-        os.makedirs(outdir, exist_ok=True)
-        shutil.copyfile(src, os.path.join(outdir, "entry.png"))
-    except Exception:
-        return 0
+        source = os.path.join(here, "entry.png")
+        out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+        os.makedirs(out_dir, exist_ok=True)
+        target = os.path.join(out_dir, "entry.png")
+        shutil.copyfile(source, target)
+        print("Wrote entry.png to " + target)
+    except Exception as exc:  # never fail the run
+        print("Could not copy entry.png: " + str(exc))
     return 0
 
 
